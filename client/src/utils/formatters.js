@@ -63,10 +63,6 @@ export function formatCompactCurrencyValue(amountInInr, currency = 'INR', usdRat
   return `${sign}₹${abs}`;
 }
 
-export function formatCurrency(value, currency = 'INR', usdRate = DEFAULT_USD_RATE) {
-  return formatCurrencyValue(value, currency, usdRate);
-}
-
 export function formatDate(value, formatter = dateFormatter) {
   if (!value) return '—';
   const date = new Date(value);
@@ -81,13 +77,6 @@ export function toDateInputValue(value) {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return '';
   return date.toISOString().slice(0, 10);
-}
-
-/**
- * Formats an INR value using Indian Cr / L / K suffixes for chart axes.
- */
-export function formatCompactInr(value) {
-  return formatCompactCurrencyValue(value, 'INR', DEFAULT_USD_RATE);
 }
 
 const ENUM_LABELS = {
